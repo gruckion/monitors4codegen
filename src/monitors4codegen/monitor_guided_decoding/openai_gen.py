@@ -14,6 +14,7 @@ from monitors4codegen.monitor_guided_decoding.tokenizer_wrapper import TikTokenW
 
 class OpenAI_Models(Enum):
     TD3 = 'text-davinci-003'
+    GPT35_TURBO_INSTRUCT = 'gpt-3.5-turbo-instruct'
 
 def openai_mgd(
     client: OpenAI,

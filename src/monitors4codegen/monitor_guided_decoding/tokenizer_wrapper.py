@@ -87,7 +87,7 @@ class TikTokenWrapper(TokenizerWrapper):
     def __init__(self, tokenizer: tiktoken.core.Encoding):
         super().__init__(tokenizer)
 
-        assert len(tokenizer.special_tokens_set) == 1
+        assert len(tokenizer.special_tokens_set) >= 1  # Changed from == 1 to support cl100k_base encoding
         self.all_special_ids = {tokenizer.encode_single_token(token) for token in tokenizer.special_tokens_set}
         for k_ in tokenizer.token_byte_values():
             v = tokenizer.encode_single_token(k_)
